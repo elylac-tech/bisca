@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biscarrosse — Entre Lacs et Océan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #1a4a6b;
+    --sky: #4d9abf;
+    --sand: #e8d5a3;
+    --dune: #c4a96a;
+    --forest: #2d5a27;
+    --white: #faf8f3;
+    --dark: #0f2333;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(15, 35, 51, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--sand);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--sand); }
+
+  /* ===== LANGUAGE SWITCHER ===== */
+  .lang-switcher {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: rgba(255,255,255,0.45);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.55rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+    text-transform: uppercase;
+  }
+
+  .lang-btn:hover {
+    color: rgba(255,255,255,0.85);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .lang-btn.active {
+    color: var(--sand);
+    border-color: var(--dune);
+    background: rgba(196,169,106,0.12);
+  }
+
+  .lang-divider {
+    width: 1px;
+    height: 14px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #1a0a1f;
+  }
+
+  .hero-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(10,5,20,0.25) 0%,
+      rgba(10,5,20,0.1) 40%,
+      rgba(10,5,20,0.55) 100%
+    );
+  }
+
+  @keyframes svgWave1 {
+    0%, 100% { d: path("M0,620 Q200,595 400,610 Q600,625 800,605 Q1000,585 1200,600 Q1400,615 1600,600 L1600,800 L0,800 Z"); }
+    50% { d: path("M0,610 Q200,625 400,600 Q600,580 800,615 Q1000,635 1200,610 Q1400,595 1600,615 L1600,800 L0,800 Z"); }
+  }
+  @keyframes svgWave2 {
+    0%, 100% { d: path("M0,640 Q250,620 500,635 Q750,650 1000,630 Q1250,612 1600,632 L1600,800 L0,800 Z"); }
+    50% { d: path("M0,650 Q250,635 500,648 Q750,660 1000,640 Q1250,625 1600,645 L1600,800 L0,800 Z"); }
+  }
+  .wave-anim1 { animation: svgWave1 7s ease-in-out infinite; }
+  .wave-anim2 { animation: svgWave2 9s ease-in-out infinite reverse; }
+
+  @keyframes sunPulse {
+    0%, 100% { r: 62; opacity: 0.95; }
+    50% { r: 68; opacity: 1; }
+  }
+  .sun-glow { animation: sunPulse 4s ease-in-out infinite; }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.55; }
+  }
+  .shimmer1 { animation: shimmer 3s ease-in-out infinite; }
+  .shimmer2 { animation: shimmer 4s ease-in-out infinite 1s; }
+  .shimmer3 { animation: shimmer 3.5s ease-in-out infinite 0.5s; }
+
+  @keyframes surferBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  .surfer1 { animation: surferBob 3s ease-in-out infinite; }
+  .surfer2 { animation: surferBob 4s ease-in-out infinite 0.7s; }
+  .surfer3 { animation: surferBob 3.5s ease-in-out infinite 1.4s; }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    padding: 0 2rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--dune);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-title em { font-style: italic; color: var(--sky); }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--dune);
+    color: var(--sand);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+    cursor: pointer;
+  }
+  .hero-cta:hover { background: var(--dune); color: var(--dark); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ===== INTRO ===== */
+  .intro {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .intro-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--ocean);
+  }
+
+  .intro-text p {
+    color: #5a6a75;
+    line-height: 1.9;
+    font-size: 1rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .intro-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .stat {
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--ocean), var(--sky));
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* ===== DESTINATIONS ===== */
+  .destinations {
+    background: var(--dark);
+    padding: 7rem 4rem;
+  }
+
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--dune);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--white);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .card {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .card:hover .card-bg { transform: scale(1.05); }
+  .card-bg-ocean { background: linear-gradient(to bottom, #1a6b8a, #0a3a55); }
+  .card-bg-lake  { background: linear-gradient(135deg, #1a5a3a, #2d8a5a); }
+  .card-bg-dune  { background: linear-gradient(to top, #8a6a20, #c4a030, #7a5010); }
+
+  .card-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    transform: translateY(20px);
+    transition: transform 0.4s;
+  }
+  .card:hover .card-content { transform: translateY(0); }
+  .card-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+  .card-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ===== ACTIVITIES ===== */
+  .activities {
+    padding: 7rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .activities .section-title { color: var(--ocean); }
+
+  .activities-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #e0d8c8;
+    border: 1px solid #e0d8c8;
+    margin-top: 4rem;
+  }
+
+  .activity-item {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .activity-item:hover { background: var(--ocean); }
+  .activity-item:hover .activity-title { color: white; }
+  .activity-item:hover .activity-desc { color: rgba(255,255,255,0.7); }
+  .activity-emoji { font-size: 2.5rem; margin-bottom: 1rem; }
+  .activity-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ocean);
+    margin-bottom: 0.5rem;
+    transition: color 0.3s;
+  }
+  .activity-desc {
+    font-size: 0.8rem;
+    color: #7a8a95;
+    line-height: 1.6;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  /* ===== SEASONS ===== */
+  .seasons {
+    background: linear-gradient(135deg, var(--ocean) 0%, #0d3a5a 100%);
+    padding: 7rem 4rem;
+    color: white;
+  }
+  .seasons .section-title { color: white; }
+  .seasons .section-tag { color: var(--dune); }
+
+  .seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 4rem auto 0;
+  }
+  .season-card {
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .season-card:hover { border-color: var(--dune); background: rgba(255,255,255,0.05); }
+  .season-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+    color: var(--sand);
+  }
+  .season-emoji { font-size: 2rem; }
+  .season-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-top: 0.8rem;
+  }
+
+  /* ===== QUOTE ===== */
+  .quote-section {
+    padding: 6rem 4rem;
+    text-align: center;
+    background: var(--sand);
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-section::before {
+    content: '"';
+    position: absolute;
+    top: -1rem; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    color: rgba(196,169,106,0.15);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--ocean);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+    position: relative;
+  }
+  .quote-author {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dune);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--sand);
+    margin-bottom: 1rem;
+  }
+  .footer-tagline { font-size: 0.85rem; line-height: 1.7; font-weight: 300; }
+  .footer-col h4 {
+    color: var(--sand);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .footer-col a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--sand); }
+  .footer-bottom {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .nav-links { display: none; }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .intro, .cards-grid, .activities-list, .seasons-grid { grid-template-columns: 1fr; }
+    .intro { padding: 5rem 2rem; gap: 3rem; }
+    .destinations, .activities, .seasons { padding: 5rem 2rem; }
+    footer { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    .quote-text { font-size: 1.4rem; }
+    .lang-btn { padding: 0.25rem 0.4rem; font-size: 0.65rem; }
+  }
+
+  /* ===== LANGUAGE TRANSITION ===== */
+  [data-i18n] { transition: opacity 0.2s; }
+  .lang-changing [data-i18n] { opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Biscarrosse</div>
+  <ul class="nav-links">
+    <li><a href="#destinations" data-i18n="nav_discover">Découvrir</a></li>
+    <li><a href="#activities"   data-i18n="nav_activities">Activités</a></li>
+    <li><a href="#seasons"      data-i18n="nav_seasons">Saisons</a></li>
+    <li><a href="#contact"      data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+    <div class="lang-divider"></div>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <div class="lang-divider"></div>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <div class="lang-divider"></div>
+    <button class="lang-btn" onclick="setLang('nl')">NL</button>
+    <div class="lang-divider"></div>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#1a0a2e"/>
+        <stop offset="25%"  stop-color="#3d1060"/>
+        <stop offset="48%"  stop-color="#c93a6a"/>
+        <stop offset="62%"  stop-color="#f07030"/>
+        <stop offset="75%"  stop-color="#f5a030"/>
+        <stop offset="88%"  stop-color="#ffd080"/>
+        <stop offset="100%" stop-color="#ffe8b0"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="#fff7d0" stop-opacity="1"/>
+        <stop offset="30%"  stop-color="#ffd060" stop-opacity="0.9"/>
+        <stop offset="70%"  stop-color="#ff8030" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#ff4060" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#c04060" stop-opacity="0.85"/>
+        <stop offset="30%"  stop-color="#8a2a50" stop-opacity="0.9"/>
+        <stop offset="70%"  stop-color="#3a1540"/>
+        <stop offset="100%" stop-color="#1a0a2e"/>
+      </linearGradient>
+      <linearGradient id="sunReflect" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#ffd060" stop-opacity="0.9"/>
+        <stop offset="50%"  stop-color="#ff8040" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#ff4060" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="duneGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#d4895a"/>
+        <stop offset="40%"  stop-color="#b8672a"/>
+        <stop offset="100%" stop-color="#7a3a10"/>
+      </linearGradient>
+      <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#1a0a10"/>
+        <stop offset="100%" stop-color="#100508"/>
+      </linearGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="18" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <rect width="1600" height="900" fill="url(#skyGrad)"/>
+    <ellipse cx="250" cy="140" rx="180" ry="35" fill="#b03060" opacity="0.18"/>
+    <ellipse cx="320" cy="155" rx="220" ry="28" fill="#e06080" opacity="0.12"/>
+    <ellipse cx="1300" cy="120" rx="160" ry="28" fill="#a02050" opacity="0.15"/>
+    <ellipse cx="1380" cy="138" rx="200" ry="22" fill="#d05070" opacity="0.10"/>
+    <ellipse cx="900" cy="95" rx="260" ry="32" fill="#8020a0" opacity="0.13"/>
+    <ellipse cx="500" cy="310" rx="300" ry="22" fill="#f07030" opacity="0.12"/>
+    <ellipse cx="1100" cy="295" rx="280" ry="18" fill="#e05040" opacity="0.10"/>
+    <circle cx="800" cy="430" r="220" fill="url(#sunGlow)" opacity="0.45" filter="url(#glow)"/>
+    <circle cx="800" cy="430" r="120" fill="#ffd060" opacity="0.2" filter="url(#glow)"/>
+    <circle class="sun-glow" cx="800" cy="490" r="64" fill="#fff5b0" filter="url(#glow)"/>
+    <circle cx="800" cy="490" r="52" fill="#ffe878"/>
+    <rect x="0" y="490" width="1600" height="20" fill="#c04060" opacity="0.6"/>
+    <rect x="0" y="488" width="1600" height="412" fill="url(#oceanGrad)"/>
+    <polygon points="760,490 840,490 950,900 650,900" fill="url(#sunReflect)" opacity="0.55"/>
+    <path class="wave-anim1" d="M0,580 Q200,562 400,572 Q600,582 800,566 Q1000,550 1200,564 Q1400,578 1600,564 L1600,900 L0,900 Z" fill="#a03050" opacity="0.55"/>
+    <path class="wave-anim2" d="M0,610 Q250,592 500,605 Q750,618 1000,598 Q1250,580 1600,600 L1600,900 L0,900 Z" fill="#7a1a3a" opacity="0.5"/>
+    <path d="M0,660 Q150,645 300,655 Q420,663 540,650 Q660,638 780,648 Q900,658 1050,642 Q1200,628 1380,645 Q1490,655 1600,640 L1600,900 L0,900 Z" fill="#1a0525" opacity="0.75"/>
+    <path d="M0,660 Q150,645 300,655 Q420,663 540,650 Q660,638 780,648 Q900,658 1050,642 Q1200,628 1380,645 Q1490,655 1600,640" fill="none" stroke="rgba(255,220,200,0.35)" stroke-width="3"/>
+    <ellipse class="shimmer1" cx="650" cy="530" rx="35" ry="5" fill="#ffd080" opacity="0.3"/>
+    <ellipse class="shimmer2" cx="800" cy="515" rx="55" ry="6" fill="#ffe090" opacity="0.35"/>
+    <ellipse class="shimmer3" cx="950" cy="535" rx="30" ry="4" fill="#ffc060" opacity="0.25"/>
+    <g class="surfer1" transform="translate(360, 568)">
+      <ellipse cx="0" cy="8" rx="28" ry="5" fill="#1a0530" opacity="0.9"/>
+      <rect x="-4" y="-26" width="8" height="22" rx="3" fill="#0d0218" opacity="0.95"/>
+      <circle cx="0" cy="-32" r="5.5" fill="#0d0218" opacity="0.95"/>
+      <line x1="-4" y1="-18" x2="-18" y2="-10" stroke="#0d0218" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="4" y1="-18" x2="18" y2="-12" stroke="#0d0218" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="-2" y1="-4" x2="-6" y2="8" stroke="#0d0218" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="2" y1="-4" x2="7" y2="8" stroke="#0d0218" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g class="surfer2" transform="translate(580, 548) scale(0.75)">
+      <ellipse cx="0" cy="8" rx="26" ry="4.5" fill="#1a0530" opacity="0.85"/>
+      <rect x="-4" y="-24" width="7" height="20" rx="3" fill="#0d0218" opacity="0.9"/>
+      <circle cx="0" cy="-30" r="5" fill="#0d0218" opacity="0.9"/>
+      <line x1="-3" y1="-16" x2="-16" y2="-8" stroke="#0d0218" stroke-width="3" stroke-linecap="round"/>
+      <line x1="3" y1="-16" x2="16" y2="-10" stroke="#0d0218" stroke-width="3" stroke-linecap="round"/>
+      <line x1="-2" y1="-4" x2="-5" y2="7" stroke="#0d0218" stroke-width="3" stroke-linecap="round"/>
+      <line x1="2" y1="-4" x2="6" y2="7" stroke="#0d0218" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g class="surfer3" transform="translate(1050, 558) scale(0.7)">
+      <ellipse cx="0" cy="6" rx="30" ry="4" fill="#1a0530" opacity="0.85"/>
+      <rect x="-5" y="-18" width="9" height="16" rx="3" fill="#0d0218" opacity="0.9"/>
+      <circle cx="0" cy="-24" r="5" fill="#0d0218" opacity="0.9"/>
+      <line x1="-3" y1="-2" x2="-10" y2="8" stroke="#0d0218" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="3" y1="-2" x2="10" y2="8" stroke="#0d0218" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="-4" y1="-12" x2="-20" y2="-4" stroke="#0d0218" stroke-width="3" stroke-linecap="round"/>
+      <line x1="4" y1="-12" x2="20" y2="-4" stroke="#0d0218" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(900, 522) scale(0.45)">
+      <ellipse cx="0" cy="4" rx="28" ry="3.5" fill="#1a0530" opacity="0.7"/>
+      <rect x="-12" y="-8" width="24" height="8" rx="4" fill="#0d0218" opacity="0.75"/>
+      <circle cx="10" cy="-10" r="4.5" fill="#0d0218" opacity="0.75"/>
+      <line x1="6" y1="-5" x2="22" y2="2" stroke="#0d0218" stroke-width="3" stroke-linecap="round"/>
+      <line x1="-6" y1="-5" x2="-22" y2="2" stroke="#0d0218" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path d="M0,750 Q200,620 450,640 Q600,650 700,700 Q850,780 1000,760 Q1100,750 1200,740 Q1350,720 1600,780 L1600,900 L0,900 Z" fill="url(#duneGrad)"/>
+    <path d="M0,820 Q300,760 500,780 Q650,795 750,820 Q900,850 1100,830 Q1300,812 1600,840 L1600,900 L0,900 Z" fill="#7a3810" opacity="0.8"/>
+    <g stroke="#c8781a" stroke-width="1.5" opacity="0.6">
+      <line x1="180" y1="700" x2="185" y2="670"/><line x1="185" y1="670" x2="195" y2="660"/>
+      <line x1="185" y1="670" x2="175" y2="655"/>
+      <line x1="200" y1="710" x2="205" y2="680"/><line x1="205" y1="680" x2="215" y2="668"/>
+      <line x1="220" y1="705" x2="224" y2="678"/><line x1="224" y1="678" x2="230" y2="665"/>
+      <line x1="240" y1="698" x2="243" y2="672"/><line x1="243" y1="672" x2="235" y2="660"/>
+      <line x1="1350" y1="740" x2="1354" y2="714"/><line x1="1354" y1="714" x2="1362" y2="702"/>
+      <line x1="1400" y1="758" x2="1403" y2="730"/><line x1="1403" y1="730" x2="1412" y2="718"/>
+    </g>
+    <g transform="translate(60, 900)">
+      <rect x="-7" y="-320" width="14" height="320" rx="4" fill="#0d0510"/>
+      <ellipse cx="0" cy="-310" rx="45" ry="28" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="-8" cy="-285" rx="52" ry="25" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="5" cy="-262" rx="60" ry="26" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="-5" cy="-240" rx="55" ry="22" fill="url(#pineGrad)" opacity="0.92"/>
+      <ellipse cx="3" cy="-220" rx="48" ry="20" fill="url(#pineGrad)" opacity="0.9"/>
+    </g>
+    <g transform="translate(145, 900) rotate(-4, 0, 0)">
+      <rect x="-6" y="-280" width="12" height="280" rx="3" fill="#0d0510"/>
+      <ellipse cx="0" cy="-272" rx="38" ry="22" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="-6" cy="-252" rx="46" ry="22" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="4" cy="-233" rx="52" ry="23" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="-3" cy="-213" rx="47" ry="20" fill="url(#pineGrad)" opacity="0.9"/>
+    </g>
+    <g transform="translate(230, 900) scale(0.7)">
+      <rect x="-5" y="-260" width="10" height="260" rx="3" fill="#120610" opacity="0.8"/>
+      <ellipse cx="0" cy="-252" rx="35" ry="20" fill="#120610" opacity="0.8"/>
+      <ellipse cx="0" cy="-234" rx="42" ry="20" fill="#120610" opacity="0.8"/>
+      <ellipse cx="0" cy="-216" rx="47" ry="21" fill="#120610" opacity="0.8"/>
+    </g>
+    <g transform="translate(1530, 900) rotate(3, 0, 0)">
+      <rect x="-7" y="-300" width="14" height="300" rx="4" fill="#0d0510"/>
+      <ellipse cx="0" cy="-292" rx="42" ry="25" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="6" cy="-270" rx="50" ry="24" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="-4" cy="-248" rx="57" ry="25" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="3" cy="-228" rx="52" ry="21" fill="url(#pineGrad)" opacity="0.9"/>
+      <ellipse cx="-2" cy="-210" rx="46" ry="19" fill="url(#pineGrad)" opacity="0.88"/>
+    </g>
+    <g transform="translate(1450, 900) rotate(-2, 0, 0)">
+      <rect x="-6" y="-255" width="12" height="255" rx="3" fill="#0d0510"/>
+      <ellipse cx="0" cy="-248" rx="36" ry="21" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="-5" cy="-230" rx="44" ry="21" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="4" cy="-212" rx="50" ry="22" fill="url(#pineGrad)" opacity="0.95"/>
+      <ellipse cx="-2" cy="-193" rx="44" ry="18" fill="url(#pineGrad)" opacity="0.88"/>
+    </g>
+    <g transform="translate(1370, 900) scale(0.65)">
+      <rect x="-5" y="-240" width="10" height="240" rx="3" fill="#120610" opacity="0.8"/>
+      <ellipse cx="0" cy="-233" rx="33" ry="19" fill="#120610" opacity="0.8"/>
+      <ellipse cx="0" cy="-216" rx="40" ry="19" fill="#120610" opacity="0.8"/>
+      <ellipse cx="0" cy="-199" rx="45" ry="20" fill="#120610" opacity="0.78"/>
+    </g>
+    <path d="M0,820 Q100,808 200,815 Q320,823 440,810 Q560,798 680,808 Q800,818 940,802 Q1080,788 1220,800 Q1380,813 1600,795 L1600,900 L0,900 Z" fill="#0a0318" opacity="0.9"/>
+    <path d="M0,820 Q100,808 200,815 Q320,823 440,810 Q560,798 680,808 Q800,818 940,802 Q1080,788 1220,800 Q1380,813 1600,795" fill="none" stroke="rgba(255,200,180,0.25)" stroke-width="2.5"/>
+  </svg>
+
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Landes · Nouvelle-Aquitaine</p>
+    <h1 class="hero-title">Biscar<em>rosse</em></h1>
+    <p class="hero-sub" data-i18n="hero_sub">Entre lacs, forêts et océan — une nature à couper le souffle</p>
+    <a href="#destinations" class="hero-cta" data-i18n="hero_cta">Explorer la ville</a>
+  </div>
+  <div class="hero-scroll">
+    <span data-i18n="hero_scroll">Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="destinations">
+  <div class="intro-text">
+    <h2 data-i18n="intro_title">Un joyau des Landes atlantiques</h2>
+    <p data-i18n="intro_p1">Niché au cœur des Landes, Biscarrosse est une commune d'exception qui réunit en un seul lieu la majesté de l'Océan Atlantique, la sérénité du plus grand lac naturel de France, et l'immensité de la forêt landaise.</p>
+    <p data-i18n="intro_p2">Avec ses plages de sable fin surveillées, ses dunes emblématiques et ses espaces naturels préservés, Biscarrosse offre à ses visiteurs une expérience authentique et ressourçante, en toutes saisons.</p>
+  </div>
+  <div class="intro-stats">
+    <div class="stat">
+      <div class="stat-number">14km</div>
+      <div class="stat-label" data-i18n="stat1">De plages océanes</div>
+    </div>
+    <div class="stat" style="background: linear-gradient(135deg, #2d5a27, #4a8a40);">
+      <div class="stat-number">8 800</div>
+      <div class="stat-label" data-i18n="stat2">Hectares de forêt</div>
+    </div>
+    <div class="stat" style="background: linear-gradient(135deg, #1a6b5a, #2d9a80);">
+      <div class="stat-number">4 000</div>
+      <div class="stat-label" data-i18n="stat3">Ha — Le grand lac</div>
+    </div>
+    <div class="stat" style="background: linear-gradient(135deg, #6b3a1a, #a06030);">
+      <div class="stat-number">100+</div>
+      <div class="stat-label" data-i18n="stat4">Ans d'histoire</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations">
+  <div class="section-header">
+    <p class="section-tag" data-i18n="dest_tag">Nos territoires</p>
+    <h2 class="section-title" data-i18n="dest_title">Trois univers, une ville</h2>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-bg card-bg-ocean"></div>
+      <div class="card-content">
+        <div class="card-icon">🌊</div>
+        <h3 class="card-title" data-i18n="card1_title">L'Océan Atlantique</h3>
+        <p class="card-desc" data-i18n="card1_desc">Des vagues mythiques, des plages immenses et un horizon infini. Le paradis des surfeurs et des familles depuis des générations.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-bg card-bg-lake"></div>
+      <div class="card-content">
+        <div class="card-icon">🏞️</div>
+        <h3 class="card-title" data-i18n="card2_title">Les Lacs de Biscarrosse</h3>
+        <p class="card-desc" data-i18n="card2_desc">Le lac de Biscarrosse-Parentis, plus grand lac naturel de France, offre des eaux calmes idéales pour la voile, le kayak et la baignade.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-bg card-bg-dune"></div>
+      <div class="card-content">
+        <div class="card-icon">🌲</div>
+        <h3 class="card-title" data-i18n="card3_title">La Forêt Landaise</h3>
+        <p class="card-desc" data-i18n="card3_desc">Des millions de pins maritimes à perte de vue. Un écrin de verdure pour les randonneurs, cyclistes et amoureux de nature.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities" id="activities">
+  <div class="section-header">
+    <p class="section-tag" data-i18n="act_tag">Loisirs & Sports</p>
+    <h2 class="section-title" data-i18n="act_title">Des activités pour tous</h2>
+  </div>
+  <div class="activities-list">
+    <div class="activity-item">
+      <div class="activity-emoji">🏄</div>
+      <h4 class="activity-title" data-i18n="act1_title">Surf & Sports nautiques</h4>
+      <p class="activity-desc" data-i18n="act1_desc">Cours de surf, bodyboard et stand-up paddle avec des instructeurs diplômés.</p>
+    </div>
+    <div class="activity-item">
+      <div class="activity-emoji">🚴</div>
+      <h4 class="activity-title" data-i18n="act2_title">Cyclotourisme</h4>
+      <p class="activity-desc" data-i18n="act2_desc">Centaines de kilomètres de pistes cyclables à travers forêts et dunes.</p>
+    </div>
+    <div class="activity-item">
+      <div class="activity-emoji">⛵</div>
+      <h4 class="activity-title" data-i18n="act3_title">Voile & Kayak</h4>
+      <p class="activity-desc" data-i18n="act3_desc">Explorez les lacs en toute sérénité, location et cours disponibles.</p>
+    </div>
+    <div class="activity-item">
+      <div class="activity-emoji">🎣</div>
+      <h4 class="activity-title" data-i18n="act4_title">Pêche</h4>
+      <p class="activity-desc" data-i18n="act4_desc">Pêche en lac ou en océan, en famille ou entre passionnés.</p>
+    </div>
+    <div class="activity-item">
+      <div class="activity-emoji">🥾</div>
+      <h4 class="activity-title" data-i18n="act5_title">Randonnée</h4>
+      <p class="activity-desc" data-i18n="act5_desc">Sentiers balisés à travers la forêt et le long des plages sauvages.</p>
+    </div>
+    <div class="activity-item">
+      <div class="activity-emoji">✈️</div>
+      <h4 class="activity-title" data-i18n="act6_title">Hydravions</h4>
+      <p class="activity-desc" data-i18n="act6_desc">Biscarrosse, berceau historique des hydravions, musée et base historique.</p>
+    </div>
+    <div class="activity-item">
+      <div class="activity-emoji">🏕️</div>
+      <h4 class="activity-title" data-i18n="act7_title">Camping & Glamping</h4>
+      <p class="activity-desc" data-i18n="act7_desc">Des campings 5 étoiles aux cabanes perchées dans les pins.</p>
+    </div>
+    <div class="activity-item">
+      <div class="activity-emoji">🍽️</div>
+      <h4 class="activity-title" data-i18n="act8_title">Gastronomie</h4>
+      <p class="activity-desc" data-i18n="act8_desc">Huîtres, pintades landaises et foie gras dans nos restaurants locaux.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONS -->
+<section class="seasons" id="seasons">
+  <div class="section-header">
+    <p class="section-tag" data-i18n="sea_tag">Toute l'année</p>
+    <h2 class="section-title" data-i18n="sea_title">Biscarrosse en chaque saison</h2>
+  </div>
+  <div class="seasons-grid">
+    <div class="season-card">
+      <div class="season-emoji">🌸</div>
+      <div class="season-name" data-i18n="spring">Printemps</div>
+      <p class="season-desc" data-i18n="spring_desc">La forêt se réveille, les plages retrouvent leur calme. Idéal pour la randonnée et le vélo loin des foules.</p>
+    </div>
+    <div class="season-card">
+      <div class="season-emoji">☀️</div>
+      <div class="season-name" data-i18n="summer">Été</div>
+      <p class="season-desc" data-i18n="summer_desc">La saison des bains de mer, des festivals et de l'animation. Les plages et lacs sont à leur plus beau.</p>
+    </div>
+    <div class="season-card">
+      <div class="season-emoji">🍂</div>
+      <div class="season-name" data-i18n="autumn">Automne</div>
+      <p class="season-desc" data-i18n="autumn_desc">Les couleurs dorées de la forêt, les vagues puissantes pour les surfeurs et les produits du terroir.</p>
+    </div>
+    <div class="season-card">
+      <div class="season-emoji">❄️</div>
+      <div class="season-name" data-i18n="winter">Hiver</div>
+      <p class="season-desc" data-i18n="winter_desc">Une parenthèse hors du temps. La nature sauvage dans toute sa splendeur, pour les amoureux de solitude et de grand air.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <p class="quote-text" data-i18n="quote">Ici, le temps s'arrête. L'océan chante, les pins murmurent, et l'âme se ressource.</p>
+  <p class="quote-author" data-i18n="quote_author">— L'esprit de Biscarrosse</p>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div>
+    <div class="footer-brand">Biscarrosse</div>
+    <p class="footer-tagline" data-i18n="footer_tagline">Une destination d'exception dans les Landes de Gascogne, où l'Atlantique rencontre la plus belle forêt d'Europe.</p>
+  </div>
+  <div class="footer-col">
+    <h4 data-i18n="footer_explore">Explorer</h4>
+    <ul>
+      <li><a href="#" data-i18n="footer_ocean">L'Océan</a></li>
+      <li><a href="#" data-i18n="footer_lakes">Les Lacs</a></li>
+      <li><a href="#" data-i18n="footer_forest">La Forêt</a></li>
+      <li><a href="#" data-i18n="footer_museum">Le Musée des Hydravions</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4 data-i18n="footer_practical">Pratique</h4>
+    <ul>
+      <li><a href="#" data-i18n="footer_lodging">Hébergements</a></li>
+      <li><a href="#" data-i18n="footer_restaurants">Restaurants</a></li>
+      <li><a href="#" data-i18n="footer_howtocome">Comment venir</a></li>
+      <li><a href="#" data-i18n="footer_tourism">Office de Tourisme</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span data-i18n="footer_copy">© 2025 Biscarrosse Tourisme — Tous droits réservés</span>
+</div>
+
+<script>
+// =========================================================
+//  TRANSLATIONS
+// =========================================================
+const translations = {
+
+  fr: {
+    nav_discover: "Découvrir", nav_activities: "Activités", nav_seasons: "Saisons", nav_contact: "Contact",
+    hero_eyebrow: "Landes · Nouvelle-Aquitaine",
+    hero_sub: "Entre lacs, forêts et océan — une nature à couper le souffle",
+    hero_cta: "Explorer la ville", hero_scroll: "Découvrir",
+    intro_title: "Un joyau des Landes atlantiques",
+    intro_p1: "Niché au cœur des Landes, Biscarrosse est une commune d'exception qui réunit en un seul lieu la majesté de l'Océan Atlantique, la sérénité du plus grand lac naturel de France, et l'immensité de la forêt landaise.",
+    intro_p2: "Avec ses plages de sable fin surveillées, ses dunes emblématiques et ses espaces naturels préservés, Biscarrosse offre à ses visiteurs une expérience authentique et ressourçante, en toutes saisons.",
+    stat1: "De plages océanes", stat2: "Hectares de forêt", stat3: "Ha — Le grand lac", stat4: "Ans d'histoire",
+    dest_tag: "Nos territoires", dest_title: "Trois univers, une ville",
+    card1_title: "L'Océan Atlantique", card1_desc: "Des vagues mythiques, des plages immenses et un horizon infini. Le paradis des surfeurs et des familles depuis des générations.",
+    card2_title: "Les Lacs de Biscarrosse", card2_desc: "Le lac de Biscarrosse-Parentis, plus grand lac naturel de France, offre des eaux calmes idéales pour la voile, le kayak et la baignade.",
+    card3_title: "La Forêt Landaise", card3_desc: "Des millions de pins maritimes à perte de vue. Un écrin de verdure pour les randonneurs, cyclistes et amoureux de nature.",
+    act_tag: "Loisirs & Sports", act_title: "Des activités pour tous",
+    act1_title: "Surf & Sports nautiques", act1_desc: "Cours de surf, bodyboard et stand-up paddle avec des instructeurs diplômés.",
+    act2_title: "Cyclotourisme", act2_desc: "Centaines de kilomètres de pistes cyclables à travers forêts et dunes.",
+    act3_title: "Voile & Kayak", act3_desc: "Explorez les lacs en toute sérénité, location et cours disponibles.",
+    act4_title: "Pêche", act4_desc: "Pêche en lac ou en océan, en famille ou entre passionnés.",
+    act5_title: "Randonnée", act5_desc: "Sentiers balisés à travers la forêt et le long des plages sauvages.",
+    act6_title: "Hydravions", act6_desc: "Biscarrosse, berceau historique des hydravions, musée et base historique.",
+    act7_title: "Camping & Glamping", act7_desc: "Des campings 5 étoiles aux cabanes perchées dans les pins.",
+    act8_title: "Gastronomie", act8_desc: "Huîtres, pintades landaises et foie gras dans nos restaurants locaux.",
+    sea_tag: "Toute l'année", sea_title: "Biscarrosse en chaque saison",
+    spring: "Printemps", spring_desc: "La forêt se réveille, les plages retrouvent leur calme. Idéal pour la randonnée et le vélo loin des foules.",
+    summer: "Été", summer_desc: "La saison des bains de mer, des festivals et de l'animation. Les plages et lacs sont à leur plus beau.",
+    autumn: "Automne", autumn_desc: "Les couleurs dorées de la forêt, les vagues puissantes pour les surfeurs et les produits du terroir.",
+    winter: "Hiver", winter_desc: "Une parenthèse hors du temps. La nature sauvage dans toute sa splendeur, pour les amoureux de solitude et de grand air.",
+    quote: "Ici, le temps s'arrête. L'océan chante, les pins murmurent, et l'âme se ressource.",
+    quote_author: "— L'esprit de Biscarrosse",
+    footer_tagline: "Une destination d'exception dans les Landes de Gascogne, où l'Atlantique rencontre la plus belle forêt d'Europe.",
+    footer_explore: "Explorer", footer_ocean: "L'Océan", footer_lakes: "Les Lacs", footer_forest: "La Forêt", footer_museum: "Le Musée des Hydravions",
+    footer_practical: "Pratique", footer_lodging: "Hébergements", footer_restaurants: "Restaurants", footer_howtocome: "Comment venir", footer_tourism: "Office de Tourisme",
+    footer_copy: "© 2025 Biscarrosse Tourisme — Tous droits réservés"
+  },
+
+  en: {
+    nav_discover: "Discover", nav_activities: "Activities", nav_seasons: "Seasons", nav_contact: "Contact",
+    hero_eyebrow: "Landes · Nouvelle-Aquitaine",
+    hero_sub: "Between lakes, forests and ocean — breathtaking nature",
+    hero_cta: "Explore the town", hero_scroll: "Discover",
+    intro_title: "A gem of the Atlantic Landes",
+    intro_p1: "Nestled in the heart of the Landes, Biscarrosse is an exceptional town that brings together in one place the majesty of the Atlantic Ocean, the serenity of France's largest natural lake, and the vastness of the Landes forest.",
+    intro_p2: "With its supervised fine-sand beaches, iconic dunes and preserved natural areas, Biscarrosse offers visitors an authentic and restorative experience in every season.",
+    stat1: "Ocean beaches", stat2: "Hectares of forest", stat3: "Ha — The great lake", stat4: "Years of history",
+    dest_tag: "Our territories", dest_title: "Three worlds, one town",
+    card1_title: "The Atlantic Ocean", card1_desc: "Mythical waves, vast beaches and an endless horizon. A paradise for surfers and families for generations.",
+    card2_title: "The Lakes of Biscarrosse", card2_desc: "Lake Biscarrosse-Parentis, France's largest natural lake, offers calm waters ideal for sailing, kayaking and swimming.",
+    card3_title: "The Landes Forest", card3_desc: "Millions of maritime pines as far as the eye can see. A green haven for hikers, cyclists and nature lovers.",
+    act_tag: "Leisure & Sports", act_title: "Activities for everyone",
+    act1_title: "Surf & Water Sports", act1_desc: "Surf lessons, bodyboard and stand-up paddle with certified instructors.",
+    act2_title: "Cycling", act2_desc: "Hundreds of kilometres of cycle paths through forests and dunes.",
+    act3_title: "Sailing & Kayaking", act3_desc: "Explore the lakes in complete serenity, rental and courses available.",
+    act4_title: "Fishing", act4_desc: "Lake or ocean fishing, for families or enthusiasts.",
+    act5_title: "Hiking", act5_desc: "Marked trails through the forest and along wild beaches.",
+    act6_title: "Seaplanes", act6_desc: "Biscarrosse, historic birthplace of seaplanes — museum and historic base.",
+    act7_title: "Camping & Glamping", act7_desc: "From 5-star campsites to cabins perched in the pines.",
+    act8_title: "Gastronomy", act8_desc: "Oysters, Landes guinea fowl and foie gras in our local restaurants.",
+    sea_tag: "Year-round", sea_title: "Biscarrosse in every season",
+    spring: "Spring", spring_desc: "The forest awakens and the beaches regain their calm. Perfect for hiking and cycling away from the crowds.",
+    summer: "Summer", summer_desc: "The season of sea swimming, festivals and entertainment. Beaches and lakes are at their most beautiful.",
+    autumn: "Autumn", autumn_desc: "Golden forest colours, powerful waves for surfers and local produce at its finest.",
+    winter: "Winter", winter_desc: "A timeless retreat. Wild nature in all its splendour, for those who love solitude and fresh air.",
+    quote: "Here, time stands still. The ocean sings, the pines whisper, and the soul is restored.",
+    quote_author: "— The spirit of Biscarrosse",
+    footer_tagline: "An exceptional destination in the Landes de Gascogne, where the Atlantic meets the most beautiful forest in Europe.",
+    footer_explore: "Explore", footer_ocean: "The Ocean", footer_lakes: "The Lakes", footer_forest: "The Forest", footer_museum: "The Seaplane Museum",
+    footer_practical: "Practical", footer_lodging: "Accommodation", footer_restaurants: "Restaurants", footer_howtocome: "Getting here", footer_tourism: "Tourist Office",
+    footer_copy: "© 2025 Biscarrosse Tourism — All rights reserved"
+  },
+
+  de: {
+    nav_discover: "Entdecken", nav_activities: "Aktivitäten", nav_seasons: "Jahreszeiten", nav_contact: "Kontakt",
+    hero_eyebrow: "Landes · Nouvelle-Aquitaine",
+    hero_sub: "Zwischen Seen, Wäldern und Ozean — atemberaubende Natur",
+    hero_cta: "Die Stadt erkunden", hero_scroll: "Entdecken",
+    intro_title: "Ein Juwel der atlantischen Landes",
+    intro_p1: "Im Herzen der Landes gelegen, vereint Biscarrosse an einem einzigen Ort die Majestät des Atlantischen Ozeans, die Stille des größten natürlichen Sees Frankreichs und die Weite des Landeswaldes.",
+    intro_p2: "Mit seinen bewachten Feinsandstränden, ikonischen Dünen und geschützten Naturgebieten bietet Biscarrosse seinen Besuchern in jeder Jahreszeit ein authentisches und erholsames Erlebnis.",
+    stat1: "Ozeanstrände", stat2: "Hektar Wald", stat3: "Ha — Der große See", stat4: "Jahre Geschichte",
+    dest_tag: "Unsere Gebiete", dest_title: "Drei Welten, eine Stadt",
+    card1_title: "Der Atlantische Ozean", card1_desc: "Mythenhafte Wellen, riesige Strände und ein endloser Horizont. Das Paradies für Surfer und Familien seit Generationen.",
+    card2_title: "Die Seen von Biscarrosse", card2_desc: "Der Biscarrosse-Parentis-See, Frankreichs größter natürlicher See, bietet ruhige Gewässer ideal zum Segeln, Kajaken und Schwimmen.",
+    card3_title: "Der Landeswald", card3_desc: "Millionen von Strandkiefern so weit das Auge reicht. Ein grünes Paradies für Wanderer, Radfahrer und Naturliebhaber.",
+    act_tag: "Freizeit & Sport", act_title: "Aktivitäten für alle",
+    act1_title: "Surfen & Wassersport", act1_desc: "Surfkurse, Bodyboard und Stand-up-Paddle mit zertifizierten Lehrern.",
+    act2_title: "Radtourismus", act2_desc: "Hunderte von Kilometern Radwege durch Wälder und Dünen.",
+    act3_title: "Segeln & Kajak", act3_desc: "Erkunden Sie die Seen in aller Ruhe, Verleih und Kurse verfügbar.",
+    act4_title: "Angeln", act4_desc: "Angel im See oder Ozean, mit der Familie oder unter Gleichgesinnten.",
+    act5_title: "Wandern", act5_desc: "Markierte Wege durch den Wald und entlang der wilden Strände.",
+    act6_title: "Wasserflugzeuge", act6_desc: "Biscarrosse, historische Wiege der Wasserflugzeuge — Museum und historische Basis.",
+    act7_title: "Camping & Glamping", act7_desc: "Von 5-Sterne-Campingplätzen bis zu Hütten hoch in den Kiefern.",
+    act8_title: "Gastronomie", act8_desc: "Austern, Perlhühner aus den Landes und Foie gras in unseren lokalen Restaurants.",
+    sea_tag: "Das ganze Jahr", sea_title: "Biscarrosse in jeder Jahreszeit",
+    spring: "Frühling", spring_desc: "Der Wald erwacht und die Strände gewinnen ihre Ruhe zurück. Ideal zum Wandern und Radfahren abseits der Massen.",
+    summer: "Sommer", summer_desc: "Die Saison zum Meeresschwimmen, für Festivals und Unterhaltung. Strände und Seen zeigen sich von ihrer schönsten Seite.",
+    autumn: "Herbst", autumn_desc: "Goldene Waldfarben, kraftvolle Wellen für Surfer und regionale Spezialitäten.",
+    winter: "Winter", winter_desc: "Eine zeitlose Auszeit. Wilde Natur in ihrer ganzen Pracht für Liebhaber der Einsamkeit und frischen Luft.",
+    quote: "Hier hält die Zeit inne. Der Ozean singt, die Kiefern flüstern, und die Seele erholt sich.",
+    quote_author: "— Der Geist von Biscarrosse",
+    footer_tagline: "Ein außergewöhnliches Reiseziel in den Landes de Gascogne, wo der Atlantik auf den schönsten Wald Europas trifft.",
+    footer_explore: "Entdecken", footer_ocean: "Der Ozean", footer_lakes: "Die Seen", footer_forest: "Der Wald", footer_museum: "Das Wasserflugzeugmuseum",
+    footer_practical: "Praktisch", footer_lodging: "Unterkünfte", footer_restaurants: "Restaurants", footer_howtocome: "Anreise", footer_tourism: "Tourismusbüro",
+    footer_copy: "© 2025 Biscarrosse Tourismus — Alle Rechte vorbehalten"
+  },
+
+  nl: {
+    nav_discover: "Ontdekken", nav_activities: "Activiteiten", nav_seasons: "Seizoenen", nav_contact: "Contact",
+    hero_eyebrow: "Landes · Nouvelle-Aquitaine",
+    hero_sub: "Tussen meren, bossen en oceaan — een adembenemende natuur",
+    hero_cta: "De stad verkennen", hero_scroll: "Ontdekken",
+    intro_title: "Een juweel van de atlantische Landes",
+    intro_p1: "Genesteld in het hart van de Landes brengt Biscarrosse op één plek de majesteit van de Atlantische Oceaan, de rust van het grootste natuurmeer van Frankrijk en de uitgestrektheid van het Landesbos samen.",
+    intro_p2: "Met zijn bewaakte fijnzandstranden, iconische duinen en beschermde natuurgebieden biedt Biscarrosse bezoekers in elk seizoen een authentieke en herstellende ervaring.",
+    stat1: "Oceaanstranden", stat2: "Hectare bos", stat3: "Ha — Het grote meer", stat4: "Jaar geschiedenis",
+    dest_tag: "Onze gebieden", dest_title: "Drie werelden, één stad",
+    card1_title: "De Atlantische Oceaan", card1_desc: "Mythische golven, immense stranden en een eindeloze horizon. Het paradijs voor surfers en gezinnen al generaties lang.",
+    card2_title: "De meren van Biscarrosse", card2_desc: "Het meer van Biscarrosse-Parentis, het grootste natuurmeer van Frankrijk, biedt rustig water ideaal voor zeilen, kajakken en zwemmen.",
+    card3_title: "Het Landesbos", card3_desc: "Miljoenen zeepijnbomen zover het oog reikt. Een groen paradijs voor wandelaars, fietsers en natuurliefhebbers.",
+    act_tag: "Vrije tijd & Sport", act_title: "Activiteiten voor iedereen",
+    act1_title: "Surfen & Watersport", act1_desc: "Surflessen, bodyboard en stand-up paddle met gediplomeerde instructeurs.",
+    act2_title: "Fietstourisme", act2_desc: "Honderden kilometers fietspaden door bossen en duinen.",
+    act3_title: "Zeilen & Kajakken", act3_desc: "Verken de meren in alle rust, verhuur en cursussen beschikbaar.",
+    act4_title: "Vissen", act4_desc: "Vissen in meer of oceaan, met het gezin of met gelijkgestemden.",
+    act5_title: "Wandelen", act5_desc: "Bewegwijzerde paden door het bos en langs wilde stranden.",
+    act6_title: "Watervliegtuigen", act6_desc: "Biscarrosse, historische geboorteplaats van watervliegtuigen — museum en historische basis.",
+    act7_title: "Camping & Glamping", act7_desc: "Van 5-sterrencampings tot hutten hoog in de pijnbomen.",
+    act8_title: "Gastronomie", act8_desc: "Oesters, Landese parelhoenders en foie gras in onze lokale restaurants.",
+    sea_tag: "Het hele jaar", sea_title: "Biscarrosse in elk seizoen",
+    spring: "Lente", spring_desc: "Het bos ontwaakt en de stranden worden weer rustig. Ideaal voor wandelen en fietsen weg van de drukte.",
+    summer: "Zomer", summer_desc: "Het seizoen van zee zwemmen, festivals en animatie. Stranden en meren zijn op hun mooist.",
+    autumn: "Herfst", autumn_desc: "Gouden bosskleuren, krachtige golven voor surfers en streekproducten op hun best.",
+    winter: "Winter", winter_desc: "Een tijdloze rustpauze. Wilde natuur in al haar pracht voor liefhebbers van eenzaamheid en frisse lucht.",
+    quote: "Hier staat de tijd stil. De oceaan zingt, de pijnbomen fluisteren, en de ziel herstelt.",
+    quote_author: "— De geest van Biscarrosse",
+    footer_tagline: "Een uitzonderlijke bestemming in de Landes de Gascogne, waar de Atlantische Oceaan het mooiste bos van Europa ontmoet.",
+    footer_explore: "Verkennen", footer_ocean: "De Oceaan", footer_lakes: "De Meren", footer_forest: "Het Bos", footer_museum: "Het Watervliegtuigmuseum",
+    footer_practical: "Praktisch", footer_lodging: "Verblijf", footer_restaurants: "Restaurants", footer_howtocome: "Hoe te komen", footer_tourism: "Toeristenbureau",
+    footer_copy: "© 2025 Biscarrosse Toerisme — Alle rechten voorbehouden"
+  },
+
+  es: {
+    nav_discover: "Descubrir", nav_activities: "Actividades", nav_seasons: "Temporadas", nav_contact: "Contacto",
+    hero_eyebrow: "Landas · Nueva Aquitania",
+    hero_sub: "Entre lagos, bosques y océano — una naturaleza impresionante",
+    hero_cta: "Explorar la ciudad", hero_scroll: "Descubrir",
+    intro_title: "Una joya de las Landas atlánticas",
+    intro_p1: "Enclavado en el corazón de las Landas, Biscarrosse es un municipio excepcional que reúne en un solo lugar la majestuosidad del Océano Atlántico, la serenidad del lago natural más grande de Francia y la inmensidad del bosque landés.",
+    intro_p2: "Con sus vigiladas playas de arena fina, sus icónicas dunas y sus espacios naturales protegidos, Biscarrosse ofrece a sus visitantes una experiencia auténtica y revitalizante en todas las estaciones.",
+    stat1: "Playas oceánicas", stat2: "Hectáreas de bosque", stat3: "Ha — El gran lago", stat4: "Años de historia",
+    dest_tag: "Nuestros territorios", dest_title: "Tres mundos, una ciudad",
+    card1_title: "El Océano Atlántico", card1_desc: "Olas míticas, playas inmensas y un horizonte infinito. El paraíso de los surfistas y las familias desde generaciones.",
+    card2_title: "Los Lagos de Biscarrosse", card2_desc: "El lago de Biscarrosse-Parentis, el lago natural más grande de Francia, ofrece aguas tranquilas ideales para navegar, hacer kayak y nadar.",
+    card3_title: "El Bosque Landés", card3_desc: "Millones de pinos marítimos hasta donde alcanza la vista. Un refugio verde para senderistas, ciclistas y amantes de la naturaleza.",
+    act_tag: "Ocio & Deportes", act_title: "Actividades para todos",
+    act1_title: "Surf & Deportes acuáticos", act1_desc: "Clases de surf, bodyboard y stand-up paddle con instructores titulados.",
+    act2_title: "Cicloturismo", act2_desc: "Cientos de kilómetros de carriles bici a través de bosques y dunas.",
+    act3_title: "Vela & Kayak", act3_desc: "Explore los lagos con total tranquilidad, alquiler y cursos disponibles.",
+    act4_title: "Pesca", act4_desc: "Pesca en lago o en océano, en familia o entre aficionados.",
+    act5_title: "Senderismo", act5_desc: "Senderos señalizados por el bosque y a lo largo de playas salvajes.",
+    act6_title: "Hidroaviones", act6_desc: "Biscarrosse, cuna histórica de los hidroaviones — museo y base histórica.",
+    act7_title: "Camping & Glamping", act7_desc: "Desde campings de 5 estrellas hasta cabañas entre los pinos.",
+    act8_title: "Gastronomía", act8_desc: "Ostras, pintadas landesas y foie gras en nuestros restaurantes locales.",
+    sea_tag: "Todo el año", sea_title: "Biscarrosse en cada estación",
+    spring: "Primavera", spring_desc: "El bosque despierta y las playas recuperan su calma. Ideal para el senderismo y el ciclismo lejos de las multitudes.",
+    summer: "Verano", summer_desc: "La temporada de baños en el mar, festivales y animación. Las playas y los lagos están en su máximo esplendor.",
+    autumn: "Otoño", autumn_desc: "Los colores dorados del bosque, las potentes olas para los surfistas y los productos de la tierra.",
+    winter: "Invierno", winter_desc: "Un paréntesis fuera del tiempo. La naturaleza salvaje en todo su esplendor para los amantes de la soledad y el aire libre.",
+    quote: "Aquí, el tiempo se detiene. El océano canta, los pinos susurran y el alma se recupera.",
+    quote_author: "— El espíritu de Biscarrosse",
+    footer_tagline: "Un destino excepcional en las Landas de Gascuña, donde el Atlántico se encuentra con el bosque más bello de Europa.",
+    footer_explore: "Explorar", footer_ocean: "El Océano", footer_lakes: "Los Lagos", footer_forest: "El Bosque", footer_museum: "El Museo de Hidroaviones",
+    footer_practical: "Práctico", footer_lodging: "Alojamiento", footer_restaurants: "Restaurantes", footer_howtocome: "Cómo llegar", footer_tourism: "Oficina de Turismo",
+    footer_copy: "© 2025 Biscarrosse Turismo — Todos los derechos reservados"
+  }
+};
+
+// =========================================================
+//  LANGUAGE SWITCHER
+// =========================================================
+let currentLang = 'fr';
+
+function setLang(lang) {
+  if (lang === currentLang) return;
+  currentLang = lang;
+
+  // Update <html> lang attribute
+  document.documentElement.lang = lang;
+
+  // Update button states
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+  });
+
+  // Translate all elements
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      el.textContent = t[key];
+    }
+  });
+}
+</script>
+</body>
+</html>
